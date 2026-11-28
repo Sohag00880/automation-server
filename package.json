@@ -1,0 +1,36 @@
+{
+  "name": "browser-automation-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "check": "tsc --noEmit",
+    "db:migrate": "tsx src/commands/migrate.ts",
+    "create:superadmin": "tsx src/commands/create-superadmin.ts",
+    "test": "tsx --test tests/auth.test.ts tests/finance.test.ts tests/deposit-limits.test.ts tests/site-credentials.test.ts tests/automation.test.ts tests/period-time.test.ts tests/period-scheduler.test.ts tests/contact-us.test.ts tests/domain-lock.test.ts",
+    "test:reflex-game": "tsx --test tests/reflex-game.test.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "playwright-core": "1.65.0",
+    "ws": "^8.22.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

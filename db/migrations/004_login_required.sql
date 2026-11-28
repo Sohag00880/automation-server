@@ -1,0 +1,1 @@
+ALTER TABLE site_accounts ADD COLUMN login_required BOOLEAN NOT NULL DEFAULT FALSE;

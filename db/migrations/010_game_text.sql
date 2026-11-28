@@ -1,0 +1,1 @@
+ALTER TABLE sites ADD COLUMN game_text TEXT NOT NULL DEFAULT '';
