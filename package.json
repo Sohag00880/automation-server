@@ -10,7 +10,7 @@
     "check": "tsc --noEmit",
     "db:migrate": "tsx src/commands/migrate.ts",
     "create:superadmin": "tsx src/commands/create-superadmin.ts",
-    "test": "tsx --test tests/auth.test.ts tests/finance.test.ts tests/deposit-limits.test.ts tests/site-credentials.test.ts tests/automation.test.ts tests/period-time.test.ts tests/period-scheduler.test.ts tests/contact-us.test.ts tests/domain-lock.test.ts",
+    "test": "tsx --test tests/auth.test.ts tests/finance.test.ts tests/deposit-limits.test.ts tests/site-credentials.test.ts tests/automation.test.ts tests/period-time.test.ts tests/period-scheduler.test.ts tests/contact-us.test.ts tests/domain-lock.test.ts tests/stream-ticket.test.ts",
     "test:reflex-game": "tsx --test tests/reflex-game.test.ts"
   },
   "dependencies": {

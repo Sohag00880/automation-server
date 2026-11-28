@@ -2,7 +2,7 @@ import pg from "pg";
 import { env } from "./env.js";
 export const pool = new pg.Pool({
     connectionString: env.databaseUrl,
-    connectionTimeoutMillis: 5000,
+    connectionTimeoutMillis: 20000,
     max: 10,
 });
 pool.on("error", (error) => {

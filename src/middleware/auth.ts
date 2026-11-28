@@ -10,11 +10,15 @@ export async function authenticateSession(req: IncomingMessage): Promise<{ user:
   if (!token) return null;
   let claims;
   try { claims = verifyAccessToken(token); } catch { return null; }
+  return authenticateStoredSession(claims.userId, claims.sessionId);
+}
+
+export async function authenticateStoredSession(userId: string, sessionId: string): Promise<{ user: User; sessionId: string } | null> {
   const result = await pool.query<User>(
     "SELECT u.id, u.username, u.role, u.created_at FROM users u JOIN auth_sessions s ON s.user_id = u.id WHERE u.id = $1 AND s.id = $2 AND s.expires_at > now()",
-    [claims.userId, claims.sessionId],
+    [userId, sessionId],
   );
-  return result.rows[0] ? { user: result.rows[0], sessionId: claims.sessionId } : null;
+  return result.rows[0] ? { user: result.rows[0], sessionId } : null;
 }
 
 export const requireAuth: RequestHandler = async (req, res, next) => {

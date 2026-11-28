@@ -5,8 +5,17 @@ import { attachBrowserStream } from "./browser/stream.js";
 import { closeAllBrowsers } from "./browser/manager.js";
 import { periodScheduler } from "./automation/period-scheduler.js";
 import { recoverAutomationHistory } from "./automation/history.js";
-await recoverAutomationHistory();
-await periodScheduler.recover();
+try {
+    await recoverAutomationHistory();
+    await periodScheduler.recover();
+}
+catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown database error";
+    console.error("Server startup failed while connecting to PostgreSQL:", message);
+    console.error("Check database availability, network access and DATABASE_URL, then restart the server.");
+    await pool.end();
+    process.exit(1);
+}
 const server = app.listen(env.port, () => {
     console.log(`API running at http://localhost:${env.port}/api`);
 });

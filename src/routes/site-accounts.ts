@@ -1,3 +1,4 @@
+import { issueStreamTicket } from "../browser/stream-ticket.js";
 import { randomUUID } from "node:crypto";
 import { Router } from "express";
 import { pool } from "../config/database.js";
@@ -24,6 +25,11 @@ siteAccountsRouter.use("/:id", async (req, res, next) => {
 siteAccountsRouter.get("/:id", (_req, res) => {
   const account = res.locals.browserAccount as BrowserAccount;
   res.json({ account: { ...publicSiteAccount(account), is_open: isBrowserOpen(account.id) }, completion: getAutomationCompletion(account.id) });
+});
+siteAccountsRouter.post("/:id/stream-ticket", (_req, res) => {
+  const account = res.locals.browserAccount as BrowserAccount;
+  const ticket = issueStreamTicket((res.locals.user as User).id, res.locals.sessionId as string, account.id);
+  res.json({ ticket });
 });
 siteAccountsRouter.get("/:id/credentials", (_req, res) => {
   const account = res.locals.browserAccount as BrowserAccount;

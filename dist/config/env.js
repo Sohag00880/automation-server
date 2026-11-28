@@ -6,6 +6,6 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 export const env = {
     nodeEnv: process.env.NODE_ENV ?? "development",
     port,
-    clientOrigin: process.env.CLIENT_ORIGIN ?? "http://localhost:3000",
+    clientOrigin: new URL(process.env.CLIENT_ORIGIN ?? "http://localhost:3000").origin,
     databaseUrl: process.env.DATABASE_URL,
 };

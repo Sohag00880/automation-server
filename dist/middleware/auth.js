@@ -11,8 +11,11 @@ export async function authenticateSession(req) {
     catch {
         return null;
     }
-    const result = await pool.query("SELECT u.id, u.username, u.role, u.created_at FROM users u JOIN auth_sessions s ON s.user_id = u.id WHERE u.id = $1 AND s.id = $2 AND s.expires_at > now()", [claims.userId, claims.sessionId]);
-    return result.rows[0] ? { user: result.rows[0], sessionId: claims.sessionId } : null;
+    return authenticateStoredSession(claims.userId, claims.sessionId);
+}
+export async function authenticateStoredSession(userId, sessionId) {
+    const result = await pool.query("SELECT u.id, u.username, u.role, u.created_at FROM users u JOIN auth_sessions s ON s.user_id = u.id WHERE u.id = $1 AND s.id = $2 AND s.expires_at > now()", [userId, sessionId]);
+    return result.rows[0] ? { user: result.rows[0], sessionId } : null;
 }
 export const requireAuth = async (req, res, next) => {
     const auth = await authenticateSession(req);

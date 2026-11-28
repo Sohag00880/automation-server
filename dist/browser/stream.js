@@ -1,5 +1,6 @@
 import { WebSocketServer, WebSocket } from "ws";
-import { authenticateSession } from "../middleware/auth.js";
+import { consumeStreamTicket } from "./stream-ticket.js";
+import { authenticateSession, authenticateStoredSession } from "../middleware/auth.js";
 import { env } from "../config/env.js";
 import { pool } from "../config/database.js";
 import { getRunningSession, getAutomationCompletion, snapshot, stopContactAutomation } from "./manager.js";
@@ -18,8 +19,12 @@ export function attachBrowserStream(server) {
                 socket.destroy();
                 return;
             }
-            const auth = await authenticateSession(req);
             const id = url.searchParams.get("accountId");
+            const ticketToken = url.searchParams.get("ticket");
+            const ticket = ticketToken && id ? consumeStreamTicket(ticketToken, id) : null;
+            const auth = ticketToken
+                ? ticket ? await authenticateStoredSession(ticket.userId, ticket.sessionId) : null
+                : await authenticateSession(req);
             if (!auth || auth.user.role !== "admin" || !id || !/^[0-9a-f-]{36}$/i.test(id)) {
                 socket.destroy();
                 return;
@@ -110,7 +115,7 @@ export function attachBrowserStream(server) {
                         return;
                     checking = true;
                     try {
-                        const current = await authenticateSession(req);
+                        const current = await authenticateStoredSession(auth.user.id, auth.sessionId);
                         const exists = await pool.query("SELECT a.id FROM site_accounts a JOIN sites s ON s.id = a.site_id WHERE a.id = $1 AND s.owner_id = $2", [id, auth.user.id]);
                         if (!current || current.user.role !== "admin" || !exists.rowCount || (session.closing && !session.automationClose))
                             ws.close(1008, "Session ended");
